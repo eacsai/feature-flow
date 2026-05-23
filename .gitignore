@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Editors
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local development scratch
+scratch/
+.tmp/
+
+# Helper scripts generated for actual projects (those live in the project,
+# not in this skill repo — but in case someone tests locally and creates them
+# here by accident, don't commit)
+sync-*-review.sh
+approve-*-diff.sh
+codex-review-*/
