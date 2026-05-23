@@ -500,6 +500,8 @@ fi
 
 ## Bootstrap 完成后的日常开发
 
+> ℹ️ **注意**：下面的 `[[feedback_*]]` 是 Claude project memory wikilink names，不是 GitHub 链接 — 在 GitHub 上它们会显示成 literal text。本 public repo 只 ship 了 `feedback_three_claude_roles.md`；下表里其他 memory rule 需要每个项目 / 用户自己提供（如果还没有，把表当 checklist 自己写等效规则再依赖日常自动化）。
+
 本 skill **不再** codify 日常开发的 stage 流程；按 memory 规则自动走。**Claude 在日常开发时遇到下面情况各自参考对应 memory**：
 
 | 用户做什么 | 该按哪条 memory 走 |
