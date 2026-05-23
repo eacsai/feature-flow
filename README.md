@@ -10,6 +10,8 @@ When you start a new project that involves a remote dev server (lab GPU, cloud V
 - [Use this when…](#use-this-when)
 - [Don't use this for…](#dont-use-this-for)
 - [Installation](#installation)
+  - [Option A — Via Claude Code (natural language)](#option-a--via-claude-code-natural-language-recommended)
+  - [Option B — Manual](#option-b--manual)
 - [Usage](#usage)
 - [The 9 bootstrap steps](#the-9-bootstrap-steps)
 - [The 3-Claude collaboration pattern](#the-3-claude-collaboration-pattern)
@@ -58,11 +60,35 @@ Prerequisites:
 - [Claude Code](https://claude.com/claude-code) CLI (recent version with Skill API)
 - `git`, `ssh`, `rsync`
 
-Clone and install:
+Pick one of the two methods below.
+
+### Option A — Via Claude Code (natural language, recommended)
+
+Already have Claude Code installed? Just open it in any working directory and paste this prompt:
+
+> ```
+> Install the feature-flow skill from https://github.com/eacsai/feature-flow.git for me:
+>
+> 1. git clone the repo into ~/Documents/feature-flow (skip if dir already exists; cd in and git pull instead)
+> 2. mkdir -p ~/.claude/skills/feature-flow, then cp ~/Documents/feature-flow/SKILL.md ~/.claude/skills/feature-flow/SKILL.md
+> 3. Detect my current Claude project's memory directory (it lives under ~/.claude/projects/<slug>/memory/, where <slug> derives from my current cwd). Then cp ~/Documents/feature-flow/companion/feedback_three_claude_roles.md into that memory dir.
+> 4. Append an index entry "- [3-claude roles](feedback_three_claude_roles.md) — writer/explainer/data 权限边界 + 触发词 + role confirm 规则" to that memory dir's MEMORY.md if it isn't already there.
+> 5. Print confirmation listing the four files now in place. Tell me to type "/" in Claude Code to refresh the skill list and confirm /feature-flow appears.
+>
+> Do NOT modify anything outside ~/Documents/feature-flow, ~/.claude/skills/feature-flow/, and the memory dir you detected. Don't run /feature-flow itself — just install it.
+```
+
+Claude will execute the install steps using its `Bash` + `Write` tools. You may be prompted to approve a few file operations (`mkdir` / `cp`).
+
+> Why this works: Claude Code has full read/write access to your filesystem (subject to per-tool permission prompts). The skill is just a markdown file, so "install" is literally `git clone` + `cp`. The prompt above explicitly scopes the install to three specific directories — Claude won't roam beyond them.
+
+After install, type `/` in your Claude Code prompt to refresh the skill list — `/feature-flow` should now appear.
+
+### Option B — Manual
 
 ```bash
-git clone https://github.com/eacsai/feature-flow.git
-cd feature-flow
+git clone https://github.com/eacsai/feature-flow.git ~/Documents/feature-flow
+cd ~/Documents/feature-flow
 
 # (1) Install the skill itself
 mkdir -p ~/.claude/skills/feature-flow
